@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package taskmanager;
+
+service TaskDistributor {
+  rpc GetTask (AgentRequest) returns (Task);
+  rpc ReportCompletion (TaskResult) returns (Ack);
+  rpc ListTasks (Empty) returns (TaskList);
+}
+
+message AgentRequest {
+  string agent_id = 1;
+}
+
+message Task {
+  string task_id = 1;
+  string user_tier = 2;
+  int32 processing_time = 3;
+  int64 enqueue_time = 4;
+}
+
+message TaskResult {
+  string agent_id = 1;
+  string task_id = 2;
+  string status = 3;
+}
+
+message Ack {
+  string message = 1;
+}
+
+message Empty {}
+
+message TaskList {
+  repeated Task tasks = 1;
+}
